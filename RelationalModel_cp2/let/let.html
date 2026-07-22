@@ -1,0 +1,121 @@
+<strong>Správa letů</strong>
+<p>
+	<img src="Let.png" width="605" height="342" alt="Obsah obrázku diagram, Plán, Technický výkres, schématické&#xA;&#xA;Obsah vygenerovaný umělou inteligencí může být nesprávný." />&#xa0;
+</p>
+
+<strong>Relační model:</strong>
+
+<ul>
+  <li>
+    Let (<u>palubní číslo</u>, doba odletu, doba příletu, IATA kód, Letiště odletu, Letiště příletu)
+    <ul>
+      <li>FK: (IATA kód) ⊆ Letecká_linka(IATA kód)</li>
+      <li>FK: (Letiště odletu) ⊆ Letiště(ICAO kód)</li>
+      <li>FK: (Letiště příletu) ⊆ Letiště(ICAO kód)</li>
+    </ul>
+  </li>
+
+  <br>
+
+  <li>Letecká_linka (<u>název, stát</u>, <u>IATA kód</u>)</li>
+  
+  <br>
+
+  <li>Typ_letadla (<u>model, výrobce, varianta</u>, počet posádek, kapacita cestujících, preferovaná letová výška)</li>
+
+  <br>
+
+  <li>
+    Vlastní (<u>IATA kód, model, výrobce, varianta</u>)
+    <ul>
+      <li>FK: (IATA kód) ⊆ Letecká_linka(IATA kód)</li>
+      <li>FK: (model, výrobce, varianta) ⊆ Typ_letadla(model, výrobce, varianta)</li>
+    </ul>
+  </li>
+
+  <br>
+
+  <li>
+    Je_realizován (<u>model, výrobce, varianta, palubní číslo</u>)
+    <ul>
+      <li>FK: (model, výrobce, varianta) ⊆ Typ_letadla(model, výrobce, varianta)</li>
+      <li>FK: (palubní číslo) ⊆ Let(palubní číslo)</li>
+    </ul>
+  </li>
+
+  <br>
+
+  <li>
+    Poloha (<u>palubní číslo, čas</u>, ešalon, šířka, délka, rychlost)
+    <ul>
+      <li>FK: (palubní číslo) ⊆ Let(palubní číslo)</li>
+    </ul>
+  </li>
+
+  <br>
+
+  <li>Letiště (<u>ICAO kód</u>, město, stát)</li>
+
+  <br>
+
+  <li>
+    Řídicí_věž (<u>umístění</u>, název, <u>ICAO kód</u>)
+    <ul>
+      <li>FK: (ICAO kód) ⊆ Letiště(ICAO kód)</li>
+    </ul>
+  </li>
+  
+  <br>
+
+  <li>Osoby (<u>číslo pasu</u>, <u>příjmení, jméno, datum narození</u>, telefonní číslo)</li>
+
+  <br>
+
+  <li>
+    Telefonní_číslo (číslo pasu, telefonní číslo)
+    <ul>
+      <li>FK: (číslo pasu) ⊆ Osoby(číslo pasu)</li>
+    </ul>
+  </li>
+
+  <br>
+
+  <li>
+    Přepravuje (<u>palubní číslo, číslo pasu</u>)
+    <ul>
+      <li>FK: (palubní číslo) ⊆ Let(palubní číslo)</li>
+      <li>FK: (číslo pasu) ⊆ Osoby(číslo pasu)</li>
+    </ul>
+  </li>
+
+  <br>
+
+  <li>
+    Cestující (<u>číslo pasu</u>, <u>příjmení, jméno, datum narození</u>, číslo sedadla)
+    <ul>
+      <li>FK: (číslo pasu) ⊆ Osoby(číslo pasu)</li>
+      <li>FK: (příjmení, jméno, datum narození) ⊆ Osoby(příjmení, jméno, datum narození)</li>
+    </ul>
+  </li>
+
+  <br>
+
+  <li>Posádka (<u>číslo pasu</u>, <u>příjmení, jméno, datum narození</u>, zdravotní způsobilost, pracovní pozice)
+    <ul>
+      <li>FK: (číslo pasu) ⊆ Osoby(číslo pasu)</li>
+      <li>FK: (příjmení, jméno, datum narození) ⊆ Osoby(příjmení, jméno, datum narození)</li>
+    </ul>
+  </li>
+
+  <br>
+
+  <li>
+    Je_nadřízený (<u>posádka</u>, nadřízený)
+    <ul>
+      <li>FK: (posádka) ⊆ Posádka(číslo pasu)</li>
+      <li>FK: (nadřízený) ⊆ Posádka(číslo pasu)</li>
+    </ul>
+  </li>
+
+</ul>
+
